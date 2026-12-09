@@ -29,7 +29,7 @@
 | | |
 |---|---|
 | ⚡ **Rapide** | Choisissez vos vidéos : le **montage automatique** trouve le style, garde les meilleurs passages et coupe sur le rythme de la musique. Il ne vous reste qu'à publier. |
-| 🎬 **Complet** | Thèmes, filtres de cinéma, textes animés, sous-titres, incrustations, cartes de voyage animées, bruitages, export 4K : tout ce qu'il faut pour TikTok, Reels, Shorts ou Stories. |
+| 🎬 **Complet** | Thèmes, filtres de cinéma, textes animés, images animées par images clés, superpositions, sous-titres, cartes de voyage animées, bruitages, export 4K : tout ce qu'il faut pour TikTok, Reels, Shorts ou Stories. |
 | 🔒 **Privé** | Tout se passe **sur votre appareil**, même hors ligne. Aucune vidéo n'est envoyée sur Internet, aucun compte n'est demandé. |
 | 🎁 **Vraiment gratuit** | Pas d'abonnement, pas de fonctions bloquées, pas de publicité, **pas de filigrane** sur vos vidéos. |
 
@@ -57,12 +57,18 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Zoom lent et panoramique** sur les photos comme sur les vidéos.
 
+**Rognage** de chaque bord, pour ne garder que l'essentiel de l'image.
+
 </td>
 <td width="50%"><img src="captures/filtres.png" alt="Filtres de style et réglages"></td>
 </tr>
 </table>
 
 **Incrustations.** Une vidéo dans la vidéo : réaction dans un coin, **écran partagé** en deux, ou plein cadre. Placez-la au doigt, pincez pour la redimensionner.
+
+**Superposez 2 ou 3 vidéos** avec des modes de fusion façon pro (**Écran** pour la double exposition, Lumière, Multiplier), l'opacité et des fondus d'entrée et de sortie.
+
+**Images animées par images clés.** Posez un logo, un PNG transparent ou une photo, puis animez sa position, sa taille, sa rotation et son opacité : un geste sur l'aperçu pose une image clé ◆, Raccord calcule le mouvement, avec des courbes douces. L'image peut entrer depuis l'extérieur du cadre, grandir sans limite et rester nette.
 
 **Textes qui claquent.** 16 styles prêts à l'emploi (surligné façon TikTok, contour, néon, étiquette, rétro 3D…), animations d'apparition, et **sous-titres automatiques** reconnus hors ligne, qui suivent la parole quand vous coupez.
 
