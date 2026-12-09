@@ -4,12 +4,13 @@
 
 <h1 align="center">Raccord</h1>
 
-<h3 align="center">Des vidéos dignes des réseaux, montées en quelques minutes.<br>Gratuit. Sans compte. Sans filigrane. Et vos vidéos ne quittent jamais votre téléphone.</h3>
+<h3 align="center">Des vidéos dignes des réseaux, montées en quelques minutes.<br>Gratuit. Sans compte. Sans filigrane. Et vos vidéos ne quittent jamais votre appareil.<br>Sur Android et sur PC.</h3>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/Jonathanmx5/raccord?label=version&style=for-the-badge&color=5B8CFF" alt="Dernière version"></a>
   <a href="../../releases"><img src="https://img.shields.io/github/downloads/Jonathanmx5/raccord/total?label=t%C3%A9l%C3%A9chargements&style=for-the-badge&color=FF5E7A" alt="Téléchargements"></a>
   <img src="https://img.shields.io/badge/Android-13%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 13 ou plus">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 ou 11">
 </p>
 
 <p align="center">
@@ -109,13 +110,31 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 ## Installer en 1 minute
 
+### Sur Android
+
 1. Sur votre téléphone, ouvrez la **[dernière version](../../releases/latest)** et touchez le fichier `Raccord-x.y.z.apk`.
 2. Ouvrez-le. Android vous demande d'autoriser l'installation depuis votre navigateur : acceptez, puis **Installer**.
 3. C'est prêt. Ni compte, ni connexion nécessaires.
 
 **Compatible :** Android 13 ou plus récent, processeur 64 bits. Pensé pour les téléphones et tablettes récents.
 
+### Sur PC (Windows)
+
+1. Ouvrez la **[dernière version](../../releases/latest)** et téléchargez `Raccord-Setup-x.y.z.exe`.
+2. Lancez-le. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
+3. Raccord s'installe pour vous seul, sans droits d'administrateur, et apparaît dans le menu Démarrer.
+
+**Compatible :** Windows 10 ou 11, 64 bits. Les vidéos exportées vont dans **Vidéos › Raccord**. Cette première version PC permet d'importer, monter, prévisualiser et exporter ; les sous-titres automatiques et la galerie de GIF y arriveront bientôt.
+
 **Mises à jour :** quand une nouvelle version sort, un **point rouge** apparaît sur l'engrenage de l'accueil. Un toucher pour la télécharger, et elle s'installe par-dessus : vos projets sont conservés.
+
+---
+
+## Accessible aux IA
+
+Tout l'éditeur est **nommé pour les lecteurs d'écran et les assistants** : chaque clip de la timeline, l'aperçu, les outils et les curseurs.
+
+Sur PC, **une IA peut même monter pour vous** (Claude, ou toute application compatible MCP) : importer vos rushes, couper, ajouter des textes et des transitions, vérifier l'image, exporter. L'option est désactivée par défaut et s'active dans **Réglages › Intelligence artificielle**, qui donne la commande à copier. Le serveur n'écoute que sur votre ordinateur et n'accepte que les IA munies de votre jeton secret.
 
 ---
 
