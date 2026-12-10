@@ -163,17 +163,40 @@ Transition à l'entrée d'un clip vidéo (avec le clip précédent).
 
 #### `add-text`  ·  outil MCP `add_text`
 
-Ajoute un texte sur l'image.
+Ajoute un texte sur l'image : titre, sous-titre, commentaire ou légende, dans l'une des 41 polices embarquées, avec contour, ombre, fond, alignement et place au choix. Sans option : texte blanc en bas au centre.
 
 | Argument | Type | | Description |
 |---|---|---|---|
 | `--text` | texte | obligatoire |  |
 | `--at` | nombre | facultatif | Début, en secondes (playhead par défaut). |
 | `--duration` | nombre | facultatif | Durée en secondes (3 par défaut). |
+| `--style` | titre \| sous-titre \| commentaire \| legende | facultatif | Style d'usage : fixe l'apparence et la place (voir ci-dessous). Les autres options s'appliquent ensuite. |
+| `--look` | classique \| surligne \| contour \| youtube \| neon_rose \| neon_bleu \| etiquette \| alerte \| retro \| bande \| machine \| elegant \| cine \| manuscrit \| dore \| bonbon \| affiche \| pixel \| generique \| carnet \| bd \| signature | facultatif | Habillage tout fait (police, couleurs, effet), sans changer la place. |
+| `--font` | texte | facultatif | Police, par son nom : `--font Pacifico`, `--font "Bebas Neue"` (voir [Polices](#polices)). |
+| `--size` | small \| medium \| large | facultatif | Taille : petit, moyen, grand. |
+| `--scale` | nombre | facultatif | Taille fine, en multiple de `--size` (0,3 à 4 ; 1 par défaut). |
+| `--color` | texte | facultatif | Couleur du texte : `#RRGGBB` ou un nom (blanc, noir, jaune, rouge, vert, bleu, violet, rose, orange, cyan, gris, or). |
+| `--effect` | none \| shadow \| outline \| neon \| tag \| retro | facultatif | Habillage : aucun, ombre, contour, néon, étiquette, ombre 3D. |
+| `--accent` | texte | facultatif | Couleur de l'habillage (contour, halo, étiquette, ombre 3D), comme `--color`. |
+| `--background` | true \| false | facultatif | Fond (bandeau) derrière le texte. |
+| `--background-color` | texte | facultatif | Couleur du fond, comme `--color` ; `#AARRGGBB` pour la transparence. Active le fond. |
+| `--align` | left \| center \| right | facultatif | Alignement : le texte se cale à gauche, au centre ou à droite du cadre. |
+| `--position` | haut-gauche \| haut \| haut-droite \| gauche \| centre \| droite \| bas-gauche \| bas \| bas-droite | facultatif | Place toute faite (fixe aussi l'alignement). |
+| `--x` | nombre | facultatif | Place horizontale, de 0 (bord gauche) à 1 (bord droit) : le centre du texte, ou son bord gauche/droit s'il est aligné à gauche/droite. |
+| `--y` | nombre | facultatif | Place verticale du centre, de 0 (haut) à 1 (bas). |
+| `--caps` | true \| false | facultatif | Afficher en majuscules. |
+| `--anim-in` | none \| fade \| zoom \| slide \| edge | facultatif | Apparition. |
+| `--anim-out` | none \| fade \| zoom \| slide \| edge | facultatif | Disparition. |
+
+```
+raccord add-text --text "Été 2026" --at 0 --style titre --font Pacifico
+raccord add-text --text "Plage de l'Espiguette" --style legende --at 4
+raccord add-text --text "Regardez !" --style commentaire --position haut-droite --color rose
+```
 
 #### `edit-text`  ·  outil MCP `edit_text`
 
-Modifie un texte existant : contenu, début ou durée.
+Modifie un texte existant : contenu, début, durée, et toute son apparence. Mêmes options que `add-text` ; une option absente ne change rien.
 
 | Argument | Type | | Description |
 |---|---|---|---|
@@ -181,6 +204,36 @@ Modifie un texte existant : contenu, début ou durée.
 | `--text` | texte | facultatif |  |
 | `--at` | nombre | facultatif |  |
 | `--duration` | nombre | facultatif |  |
+| `--style`, `--look`, `--font`… | | facultatif | Comme pour `add-text`. |
+
+```
+raccord edit-text --id 12 --font "Bebas Neue" --effect outline --accent noir
+raccord edit-text --id 12 --background-color "#CC0A84FF" --align left
+```
+
+`get-state` décrit l'apparence de chaque texte avec ces mêmes noms (`font`, `size`, `color`, `effect`, `align`, `x`, `y`…).
+
+##### Styles d'usage
+
+| `--style` | Apparence |
+|---|---|
+| `titre` | Grand, Montserrat, au centre, apparaît en zoom. |
+| `sous-titre` | Petit, Roboto, en bas, sur un fond sombre. |
+| `commentaire` | Moyen, Permanent Marker jaune, en haut. |
+| `legende` | Petit, Lato, en bas à gauche, aligné à gauche : un lieu, une date. |
+
+##### Polices
+
+Toutes les polices sont dans Raccord : elles marchent hors ligne et l'export montre exactement ce que montre l'aperçu, sur Android comme sur Windows. Le nom se donne tel quel, sans tenir compte des majuscules ni des espaces (`"Great Vibes"`, `greatvibes`).
+
+| Catégorie | Polices |
+|---|---|
+| Sans-serif | Roboto, Montserrat, Poppins, Open Sans, Lato, Nunito, Oswald, Raleway |
+| Serif | Noto Serif, Playfair Display, Merriweather, Lora, EB Garamond, Cinzel, DM Serif Display |
+| Manuscrite | Dancing Script, Pacifico, Caveat, Great Vibes, Satisfy, Permanent Marker, Indie Flower, Shadows Into Light |
+| Display | Bebas Neue, Anton, Lobster, Bangers, Righteous, Abril Fatface, Luckiest Guy, Alfa Slab One |
+| Rétro | Monoton, Press Start 2P, VT323, Audiowide, Orbitron, Bungee |
+| Machine à écrire | Courier Prime, Special Elite, Space Mono, Roboto Mono |
 
 #### `undo`  ·  outil MCP `undo`
 

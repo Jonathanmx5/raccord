@@ -71,7 +71,7 @@ raccord import-media --kind music --paths "D:\Musique\ete.mp3" --at 0
 raccord get-state
 raccord split --time 6
 raccord set-transition --id 2 --type crossfade --duration 0.5
-raccord add-text --text "Annecy, juillet 2026" --at 0 --duration 3
+raccord add-text --text "Annecy, juillet 2026" --at 0 --duration 3 --style titre --font "Playfair Display"
 raccord get-preview-image --time 1 --out apercu.png
 raccord export-video --height 1080 --fps 30
 ```

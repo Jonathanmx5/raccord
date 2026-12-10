@@ -71,7 +71,7 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Images animées par images clés.** Posez un logo, un PNG transparent ou une photo, puis animez sa position, sa taille, sa rotation et son opacité : un geste sur l'aperçu pose une image clé ◆, Raccord calcule le mouvement, avec des courbes douces. L'image peut entrer depuis l'extérieur du cadre, grandir sans limite et rester nette.
 
-**Textes qui claquent.** 16 styles prêts à l'emploi (surligné façon TikTok, contour, néon, étiquette, rétro 3D…), animations d'apparition, et **sous-titres automatiques** reconnus hors ligne, qui suivent la parole quand vous coupez.
+**Textes qui claquent.** 41 polices embarquées (manuscrites, rétro, machine à écrire…), qui marchent hors ligne et s'exportent à l'identique. Titre, sous-titre, commentaire ou légende en un toucher, 22 styles prêts à l'emploi (surligné façon TikTok, contour, néon, étiquette, rétro 3D…), fond coloré, alignement, modification directe sur l'image, animations d'apparition, et **sous-titres automatiques** reconnus hors ligne, qui suivent la parole quand vous coupez.
 
 **59 autocollants** (émojis, badges, flèches, bulles, éléments des réseaux) et vos **GIF animés**.
 
