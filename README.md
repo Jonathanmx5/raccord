@@ -136,6 +136,17 @@ Tout l'éditeur est **nommé pour les lecteurs d'écran et les assistants** : ch
 
 Sur PC, **une IA peut même monter pour vous** (Claude, ou toute application compatible MCP) : importer vos rushes, couper, ajouter des textes et des transitions, vérifier l'image, exporter. L'option est désactivée par défaut et s'active dans **Réglages › Intelligence artificielle**, qui donne la commande à copier. Le serveur n'écoute que sur votre ordinateur et n'accepte que les IA munies de votre jeton secret.
 
+Et pour automatiser vos montages depuis un terminal ou un script, Raccord pour PC installe la commande **`raccord`** :
+
+```powershell
+raccord new-project --name "Week-end à Annecy"
+raccord import-media --kind video --paths D:\Rushes\lac.mp4 D:\Rushes\port.mp4
+raccord add-text --text "Annecy, juillet 2026" --at 0 --duration 3
+raccord export-video --height 1080
+```
+
+📖 **Documentation :** [brancher une IA](docs/ia.md) · [ligne de commande](docs/ligne-de-commande.md) · [référence des 24 commandes](docs/commandes.md)
+
 ---
 
 ## Questions fréquentes
