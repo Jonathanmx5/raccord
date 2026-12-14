@@ -71,7 +71,9 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Images animées par images clés.** Posez un logo, un PNG transparent ou une photo, puis animez sa position, sa taille, sa rotation et son opacité : un geste sur l'aperçu pose une image clé ◆, Raccord calcule le mouvement, avec des courbes douces. L'image peut entrer depuis l'extérieur du cadre, grandir sans limite et rester nette.
 
-**Textes qui claquent.** 41 polices embarquées (manuscrites, rétro, machine à écrire…), qui marchent hors ligne et s'exportent à l'identique. Titre, sous-titre, commentaire ou légende en un toucher, 22 styles prêts à l'emploi (surligné façon TikTok, contour, néon, étiquette, rétro 3D…), fond coloré, alignement, modification directe sur l'image, animations d'apparition, et **sous-titres automatiques** reconnus hors ligne, qui suivent la parole quand vous coupez.
+**Textes qui claquent.** 41 polices embarquées (manuscrites, rétro, machine à écrire…), qui marchent hors ligne et s'exportent à l'identique. Titre, sous-titre, commentaire ou légende en un toucher, 22 styles prêts à l'emploi (surligné façon TikTok, contour, néon, étiquette, rétro 3D…), fond coloré, alignement, modification directe sur l'image, animations d'apparition, un style **appliqué à tout le film** en un geste, et **sous-titres automatiques** reconnus hors ligne, qui suivent la parole quand vous coupez.
+
+**Titres en 3D.** Couchez un texte au sol, plaquez-le sur un mur, faites défiler un générique façon film, ou donnez-lui un vrai relief doré : rotation sur trois axes, perspective, épaisseur et couleur de tranche, avec 9 préréglages qui s'affichent en miniature. Trois animations 3D (bascule, rotation, arrivée du fond) et un rendu identique à l'aperçu et à l'export.
 
 **59 autocollants** (émojis, badges, flèches, bulles, éléments des réseaux) et vos **GIF animés**.
 
@@ -145,7 +147,7 @@ raccord add-text --text "Annecy, juillet 2026" --at 0 --duration 3
 raccord export-video --height 1080
 ```
 
-📖 **Documentation :** [brancher une IA](docs/ia.md) · [ligne de commande](docs/ligne-de-commande.md) · [référence des 24 commandes](docs/commandes.md)
+📖 **Documentation :** [brancher une IA](docs/ia.md) · [ligne de commande](docs/ligne-de-commande.md) · [référence des 25 commandes](docs/commandes.md) · [raccourcis clavier](docs/raccourcis.md)
 
 ---
 

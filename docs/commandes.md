@@ -163,7 +163,7 @@ Transition à l'entrée d'un clip vidéo (avec le clip précédent).
 
 #### `add-text`  ·  outil MCP `add_text`
 
-Ajoute un texte sur l'image : titre, sous-titre, commentaire ou légende, dans l'une des 41 polices embarquées, avec contour, ombre, fond, alignement et place au choix. Sans option : texte blanc en bas au centre.
+Ajoute un texte sur l'image : titre, sous-titre, commentaire ou légende, dans l'une des 41 polices embarquées, avec contour, ombre, fond, alignement et place au choix, et en 3D (perspective, relief, générique qui défile). Sans option : texte blanc en bas au centre.
 
 | Argument | Type | | Description |
 |---|---|---|---|
@@ -185,8 +185,17 @@ Ajoute un texte sur l'image : titre, sous-titre, commentaire ou légende, dans l
 | `--x` | nombre | facultatif | Place horizontale, de 0 (bord gauche) à 1 (bord droit) : le centre du texte, ou son bord gauche/droit s'il est aligné à gauche/droite. |
 | `--y` | nombre | facultatif | Place verticale du centre, de 0 (haut) à 1 (bas). |
 | `--caps` | true \| false | facultatif | Afficher en majuscules. |
-| `--anim-in` | none \| fade \| zoom \| slide \| edge | facultatif | Apparition. |
-| `--anim-out` | none \| fade \| zoom \| slide \| edge | facultatif | Disparition. |
+| `--anim-in` | none \| fade \| zoom \| slide \| edge \| flip \| spin \| depth | facultatif | Apparition. `flip` : bascule 3D (le texte se redresse) ; `spin` : un tour sur lui-même ; `depth` : arrive depuis le fond. |
+| `--anim-out` | mêmes valeurs | facultatif | Disparition. |
+| `--preset-3d` | plat \| sol \| mur-gauche \| mur-droit \| generique \| bascule \| extrude \| relief-or \| affiche | facultatif | Préréglage 3D (voir [Textes en 3D](#textes-en-3d)). Une place donnée par `--x`, `--y` ou `--position` l'emporte sur la sienne. |
+| `--rotate-x` | nombre | facultatif | Bascule en degrés (-180 à 180) : positif, le haut part en arrière (texte posé au sol). |
+| `--rotate-y` | nombre | facultatif | Pivot en degrés (-180 à 180) : positif, la droite part en arrière (texte contre un mur à gauche). |
+| `--rotate-z` | nombre | facultatif | Rotation à plat en degrés, sens horaire. |
+| `--perspective` | nombre | facultatif | Force de la perspective, de 0 (aucune) à 1 (très marquée) ; 0,5 par défaut. |
+| `--depth` | nombre | facultatif | Épaisseur du relief (la tranche des lettres), de 0 (aucun) à 1. |
+| `--depth-angle` | nombre | facultatif | Direction de la tranche en degrés : 0 à droite, 90 en bas (45 par défaut). |
+| `--depth-color` | texte | facultatif | Couleur de la tranche, comme `--color`. |
+| `--crawl` | true \| false | facultatif | Défile vers l'horizon pendant toute la durée du texte, comme un générique spatial. |
 
 ```
 raccord add-text --text "Été 2026" --at 0 --style titre --font Pacifico
@@ -213,6 +222,30 @@ raccord edit-text --id 12 --background-color "#CC0A84FF" --align left
 
 `get-state` décrit l'apparence de chaque texte avec ces mêmes noms (`font`, `size`, `color`, `effect`, `align`, `x`, `y`…).
 
+##### Textes en 3D
+
+Raccord dessine la 3D lui-même, image par image : l'aperçu et l'export sont identiques, sur Windows comme sur Android. L'œil est face au centre du cadre : ce qui s'éloigne file vers ce centre.
+
+| `--preset-3d` | Effet |
+|---|---|
+| `plat` | Sans 3D (retire la 3D d'un texte). |
+| `sol` | Couché sur le sol, il fuit vers l'horizon ; placé en bas. |
+| `mur-gauche`, `mur-droit` | Plaqué contre un mur, à gauche ou à droite. |
+| `generique` | Incliné, il défile vers l'horizon pendant toute sa durée, comme un générique spatial. |
+| `bascule` | Légèrement penché vers l'arrière, de trois quarts. |
+| `extrude` | Lettres en relief, tranche sombre. |
+| `relief-or` | Relief marqué, tranche dorée, de trois quarts. |
+| `affiche` | Grand relief vers le bas, comme une affiche de film. |
+
+```
+raccord add-text --text "Été 2026" --style titre --preset-3d relief-or
+raccord add-text --text "Il y a bien longtemps…" --duration 12 --preset-3d generique --color jaune
+raccord edit-text --id 12 --rotate-x 60 --perspective 0.8
+raccord edit-text --id 12 --depth 0.6 --depth-color "#B8860B" --anim-in flip
+```
+
+`get-state` décrit la 3D d'un texte avec ces mêmes noms (`rotate_x`, `perspective`, `depth`…, et `preset_3d` s'il en suit un).
+
 ##### Styles d'usage
 
 | `--style` | Apparence |
@@ -234,6 +267,25 @@ Toutes les polices sont dans Raccord : elles marchent hors ligne et l'export mon
 | Display | Bebas Neue, Anton, Lobster, Bangers, Righteous, Abril Fatface, Luckiest Guy, Alfa Slab One |
 | Rétro | Monoton, Press Start 2P, VT323, Audiowide, Orbitron, Bungee |
 | Machine à écrire | Courier Prime, Special Elite, Space Mono, Roboto Mono |
+
+#### `apply-text-style`  ·  outil MCP `apply_text_style`
+
+Applique à tout le film le format d'un texte. Sa position, sa taille, sa police, sa couleur et sa 3D passent sur les autres textes du même style d'usage, ou sur tous les textes. La couleur comprend l'ombre, le contour, le néon et le fond. Le contenu, les horaires et les animations de chaque texte ne changent pas. Une seule annulation (`undo`) défait tout.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--id` | entier | obligatoire | Le texte modèle. |
+| `--scope` | same-style \| all | facultatif | `same-style` (par défaut) : les textes du même style d'usage que le modèle (tous les titres, tous les commentaires…). `all` : tous les textes. Les GIF, les cartes et les bandes ne sont jamais touchés. |
+| `--properties` | position \| size \| font \| color \| 3d | facultatif | Ce qu'il faut appliquer, une ou plusieurs valeurs (toutes par défaut). `position` comprend l'alignement ; `size` la taille fine ; `font` les majuscules ; `3d` la rotation, la perspective, le relief et le défilement. |
+
+```
+raccord apply-text-style --id 12
+raccord apply-text-style --id 12 --scope all --properties font color
+raccord apply-text-style --id 12 --properties position
+raccord apply-text-style --id 12 --properties 3d
+```
+
+Un texte garde le style d'usage qu'il a reçu (`--style`, ou le choix « Usage » dans l'inspecteur), même si on retouche ensuite sa police ou sa couleur ; `get-state` l'indique dans `style`. Dans Raccord, la même action se trouve en bas de l'inspecteur d'un texte : « Appliquer à tout le film ».
 
 #### `undo`  ·  outil MCP `undo`
 
