@@ -84,6 +84,7 @@ Ajoute des fichiers de cet ordinateur au montage : des vidéos ou des photos à 
 | `--paths` | liste de textes | obligatoire | Chemins complets des fichiers (ex. C:\Users\…\Vidéos\plage.mp4). |
 | `--kind` | video \| photo \| music | obligatoire | Nature des fichiers. |
 | `--at` | nombre | facultatif | Musique : début sur la timeline, en secondes. |
+| `--voice` | true \| false | facultatif | Musique : le fichier est une voix off ; la musique baisse quand elle parle (voir `set-voice-ducking`). |
 
 ### Monter
 
@@ -157,6 +158,18 @@ Volume d'un clip vidéo, d'un son ou d'une incrustation (0 = muet, 1 = normal, j
 | `--kind` | clip \| music \| pip | obligatoire |  |
 | `--id` | entier | obligatoire |  |
 | `--volume` | nombre | obligatoire |  |
+
+#### `set-voice-ducking`  ·  outil MCP `set_voice_ducking`
+
+De combien la musique baisse quand une voix off parle. C'est un réglage du projet, appliqué à l'aperçu comme à l'export. Raccord repère les passages parlés dans la voix : entre deux phrases espacées, la musique remonte. Dans `get-state`, les voix off portent `"voice": true` et le réglage s'appelle `voice_ducking`.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--level` | off \| light \| medium \| strong | obligatoire | `light` −6 dB, `medium` −10 dB (par défaut), `strong` −16 dB. |
+
+```
+raccord set-voice-ducking --level strong
+```
 
 #### `set-transition`  ·  outil MCP `set_transition`
 

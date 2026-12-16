@@ -48,7 +48,7 @@ Le serveur suit la spécification MCP « Streamable HTTP » (versions 2024-11-05
 
 ## 3. Ce que l'IA peut faire
 
-25 outils, décrits dans la [référence des commandes](commandes.md) :
+26 outils, décrits dans la [référence des commandes](commandes.md) :
 
 - **Projets** : lister, ouvrir, créer, fermer, renommer.
 - **Voir** : l'état complet du montage en JSON (`get_state`), l'image de l'aperçu à n'importe quel temps (`get_preview_image`, en PNG), lecture et pause.
