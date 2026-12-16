@@ -98,11 +98,18 @@ Sélectionne un élément (comme un toucher sur la timeline), ou rien.
 
 #### `split`  ·  outil MCP `split`
 
-Coupe le clip vidéo en deux au temps donné de la timeline.
+Coupe en deux au temps donné de la timeline : le clip vidéo, ou un son (musique, voix off, bruitage) avec `--kind music` et son id.
 
 | Argument | Type | | Description |
 |---|---|---|---|
 | `--time` | nombre | obligatoire | Temps de la coupe, en secondes. |
+| `--kind` | texte | facultatif | `clip` (par défaut) ou `music`. |
+| `--id` | entier | facultatif | Identifiant du son (voir `get-state`), avec `--kind music`. |
+
+```
+raccord split --time 4.5
+raccord split --time 6 --kind music --id 12
+```
 
 #### `delete`  ·  outil MCP `delete`
 

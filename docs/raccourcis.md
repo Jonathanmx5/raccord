@@ -12,12 +12,13 @@ raccourci ne s'y déclenche.
 | Reculer / avancer d'une seconde | Maj + ← / Maj + →, ou J / L |
 | Coupe précédente / suivante | ↑ / ↓ |
 | Aller au début / à la fin | Début / Fin |
-| Couper au playhead | S ou Ctrl + B |
+| Couper au playhead (le son sélectionné, sinon la vidéo) | S ou Ctrl + B |
 | Supprimer la sélection | Suppr ou Retour arrière |
 | Dupliquer la sélection | Ctrl + D |
 | Annuler | Ctrl + Z |
 | Rétablir | Ctrl + Y ou Ctrl + Maj + Z |
 | Ajouter un texte | T |
+| Enregistrer une voix off | R |
 | Tout désélectionner | Échap |
 | Zoom avant / arrière sur la timeline | Ctrl + + / Ctrl + −, ou + / − du pavé numérique |
 | Voir tout le montage (et revenir) | Ctrl + 0 |

@@ -88,6 +88,8 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Votre musique** ou **le son d'une vidéo**, récupéré seul. Volume et fondus pour chaque piste.
 
+**Votre voix off** : enregistrez-la au micro pendant que le film défile, puis coupez-la, déplacez-la et réglez son volume comme n'importe quel son.
+
 **Coupes sur le rythme** : Raccord trouve le tempo et aligne les coupes sur les temps.
 
 </td>
