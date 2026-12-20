@@ -48,13 +48,14 @@ Le serveur suit la spécification MCP « Streamable HTTP » (versions 2024-11-05
 
 ## 3. Ce que l'IA peut faire
 
-26 outils, décrits dans la [référence des commandes](commandes.md) :
+32 outils, décrits dans la [référence des commandes](commandes.md) :
 
 - **Projets** : lister, ouvrir, créer, fermer, renommer.
 - **Voir** : l'état complet du montage en JSON (`get_state`), l'image de l'aperçu à n'importe quel temps (`get_preview_image`, en PNG), lecture et pause.
 - **Importer** : vidéos, photos, musiques et sons de l'ordinateur.
-- **Monter** : sélectionner, couper, supprimer, rogner, déplacer, vitesse, volume, transitions, textes (polices, styles, 3D, « appliquer à tout le film »), annuler et rétablir.
-- **Exporter** : MP4 en taille d'origine, 1080p, 720p ou 480p, à 24, 25, 30 ou 60 images par seconde.
+- **Monter** : sélectionner, couper, supprimer, rogner, déplacer, vitesse, volume, arrêt sur image, lecture à l'envers, transitions, textes (polices, styles, 3D, « appliquer à tout le film »), mouvements et zooms par images clés, sous-titres automatiques, annuler et rétablir.
+- **Son** : voix off nettoyée, musique qui baisse quand la voix parle.
+- **Exporter** : MP4 en taille d'origine, 1080p, 720p ou 480p, à 24, 25, 30 ou 60 images par seconde, au volume égalisé.
 
 L'IA voit le résultat grâce à `get_preview_image` : elle peut vérifier un cadrage ou un titre avant d'exporter. Vous gardez la main : tout se voit dans la fenêtre de Raccord, et chaque modification s'annule avec **Annuler**.
 

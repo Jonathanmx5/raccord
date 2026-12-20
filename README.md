@@ -60,6 +60,8 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Rognage** de chaque bord, pour ne garder que l'essentiel de l'image.
 
+**Arrêt sur image** en un toucher, et **lecture à l'envers** d'un plan, son compris.
+
 </td>
 <td width="50%"><img src="captures/filtres.png" alt="Filtres de style et réglages"></td>
 </tr>
@@ -88,7 +90,9 @@ Et pour les perfectionnistes : lumière, contraste, saturation, température, te
 
 **Votre musique** ou **le son d'une vidéo**, récupéré seul. Volume et fondus pour chaque piste.
 
-**Votre voix off** : enregistrez-la au micro pendant que le film défile, puis coupez-la, déplacez-la et réglez son volume comme n'importe quel son. Quand vous parlez, **la musique baisse toute seule**, puis remonte entre les phrases.
+**Votre voix off** : enregistrez-la au micro pendant que le film défile, puis coupez-la, déplacez-la et réglez son volume comme n'importe quel son. Raccord **la nettoie** (souffle et bruit de fond retirés), la **sous-titre** si vous le voulez, et quand vous parlez, **la musique baisse toute seule**, puis remonte entre les phrases.
+
+**Volume égalisé à l'export** : le même niveau d'un bout à l'autre du film, celui qu'attendent YouTube et Instagram, sans saturation.
 
 **Coupes sur le rythme** : Raccord trouve le tempo et aligne les coupes sur les temps.
 
@@ -149,7 +153,7 @@ raccord add-text --text "Annecy, juillet 2026" --at 0 --duration 3
 raccord export-video --height 1080
 ```
 
-📖 **Documentation :** [brancher une IA](docs/ia.md) · [ligne de commande](docs/ligne-de-commande.md) · [référence des 26 commandes](docs/commandes.md) · [raccourcis clavier](docs/raccourcis.md)
+📖 **Documentation :** [brancher une IA](docs/ia.md) · [ligne de commande](docs/ligne-de-commande.md) · [référence des 32 commandes](docs/commandes.md) · [raccourcis clavier](docs/raccourcis.md)
 
 ---
 

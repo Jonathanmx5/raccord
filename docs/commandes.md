@@ -171,6 +171,43 @@ De combien la musique baisse quand une voix off parle. C'est un réglage du proj
 raccord set-voice-ducking --level strong
 ```
 
+#### `freeze-frame`  ·  outil MCP `freeze_frame`
+
+Arrêt sur image : l'image du film au temps `at` (sinon au playhead) reste à l'écran `duration` secondes, sans son, puis le film reprend. Le clip est coupé à cet endroit ; l'arrêt devient un clip à part, que l'on peut rogner, déplacer ou supprimer. Dans `get-state`, il porte `freeze_at` (le temps de l'image figée dans sa vidéo).
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--at` | nombre | facultatif | Temps dans le montage, en secondes. |
+| `--duration` | nombre | facultatif | Durée de l'arrêt, en secondes (2 par défaut, de 0,1 à 10). |
+
+```
+raccord freeze-frame --at 4.5 --duration 1.5
+```
+
+#### `reverse-clip`  ·  outil MCP `reverse_clip`
+
+Lit un clip vidéo à l'envers, son compris. Raccord fabrique une copie inversée du clip (cela prend quelques secondes) et la monte à sa place, avec la même vitesse, les mêmes filtres et la même transition. `undo` revient à l'endroit.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--id` | entier | obligatoire | Identifiant du clip. |
+
+#### `clean-voice`  ·  outil MCP `clean_voice`
+
+Nettoie une voix off : le souffle et le bruit de fond sont retirés, et le volume de la parole est réglé, sans saturation. Tous les extraits de la même prise passent à la version nettoyée ; la prise d'origine est gardée, et `undo` y revient. Fonctionne sur les voix enregistrées dans Raccord et sur les fichiers WAV.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--id` | entier | obligatoire | Identifiant du son (`music` dans `get-state`). |
+
+#### `auto-captions`  ·  outil MCP `auto_captions`
+
+Sous-titres automatiques : la parole des clips et des voix off est transcrite sur l'ordinateur (rien n'est envoyé en ligne), puis posée en sous-titres calés sur le montage. Les sous-titres existants sont remplacés. La musique n'est pas écoutée.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--language` | fr \| en \| auto | facultatif | Langue parlée (`fr` par défaut). |
+
 #### `set-transition`  ·  outil MCP `set_transition`
 
 Transition à l'entrée d'un clip vidéo (avec le clip précédent).
@@ -307,6 +344,49 @@ raccord apply-text-style --id 12 --properties 3d
 
 Un texte garde le style d'usage qu'il a reçu (`--style`, ou le choix « Usage » dans l'inspecteur), même si on retouche ensuite sa police ou sa couleur ; `get-state` l'indique dans `style`. Dans Raccord, la même action se trouve en bas de l'inspecteur d'un texte : « Appliquer à tout le film ».
 
+#### `set-keyframe`  ·  outil MCP `set_keyframe`
+
+Pose (ou met à jour) une **image clé** sur un texte ou une image, à un instant du film : sa place, sa taille, sa rotation et son opacité à ce moment-là. Entre deux images clés, Raccord fait le mouvement (déplacement, zoom, rotation, fondu), à l'identique dans l'aperçu et dans l'export. Les valeurs non indiquées gardent celles du moment.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--id` | entier | obligatoire | Le texte ou l'image (voir `get-state`). |
+| `--time` | nombre | obligatoire | Instant du film, en secondes, pendant que le calque est à l'écran. |
+| `--x` | nombre | facultatif | Place horizontale, 0 (bord gauche) à 1 (bord droit), comme dans `add-text` ; de -1 à 2 pour entrer ou sortir du cadre. |
+| `--y` | nombre | facultatif | Place verticale, 0 (haut) à 1 (bas) ; de -1 à 2. |
+| `--scale` | nombre | facultatif | Taille : 1 = normale, 2 = deux fois plus grand, 0.5 = moitié. |
+| `--rotation` | nombre | facultatif | Rotation en degrés, sens horaire. |
+| `--opacity` | nombre | facultatif | Opacité, de 0 (invisible) à 1. |
+| `--ease` | linear \| ease-in \| ease-out \| ease-in-out | facultatif | Courbe vers l'image clé suivante : régulière, qui accélère, qui ralentit, ou douce. |
+
+Un titre affiché de 0 à 8 s, qui reste au centre, grossit entre 2 et 4 s, puis sort par la droite :
+
+```
+raccord add-text --text "Été 2026" --style titre --at 0 --duration 8
+raccord set-keyframe --id 2 --time 2 --scale 1
+raccord set-keyframe --id 2 --time 4 --scale 2 --ease ease-out
+raccord set-keyframe --id 2 --time 6 --scale 2
+raccord set-keyframe --id 2 --time 7.5 --x 1.6
+```
+
+`get-state` liste les images clés de chaque calque (`keyframes`, au temps du film). Un texte animé est dessiné à sa plus grande taille : il reste net même très agrandi. Les sous-titres automatiques, les cartes et les bandes ne s'animent pas.
+
+Dans Raccord, la section **Animation** de l'inspecteur d'un texte fait la même chose : placez le playhead, touchez **Image clé ◆**, avancez, puis déplacez ou pincez le texte sur l'aperçu (ou réglez les curseurs) : une nouvelle image clé se pose. Les ◆ se déplacent sur la timeline en les glissant.
+
+#### `remove-keyframes`  ·  outil MCP `remove_keyframes`
+
+Retire l'image clé posée au temps donné ; sans `--time`, retire toutes les images clés du calque, qui redevient immobile.
+
+| Argument | Type | | Description |
+|---|---|---|---|
+| `--id` | entier | obligatoire | Le texte ou l'image. |
+| `--time` | nombre | facultatif | Instant du film, en secondes. |
+
+```
+raccord remove-keyframes --id 2 --time 6
+raccord remove-keyframes --id 2
+```
+
 #### `undo`  ·  outil MCP `undo`
 
 Annule la dernière modification.
@@ -326,4 +406,5 @@ Exporte le montage en MP4 (H.264 + AAC) et attend la fin. Par défaut dans Vidé
 | `--height` | entier | facultatif | Définition : 2160, 1080, 720 ou 480 (côté court). Par défaut : taille d'origine. |
 | `--fps` | 24 \| 25 \| 30 \| 60 | facultatif | Images par seconde (30 par défaut). |
 | `--high-quality` | oui/non | facultatif |  |
+| `--level-audio` | oui/non | facultatif | Volume égalisé à −14 LUFS (le niveau de YouTube et Instagram), sans saturation. Oui par défaut ; `--level-audio false` garde le son tel qu'il est mixé. |
 | `--path` | texte | facultatif | Facultatif : chemin complet du fichier .mp4 à créer. |
